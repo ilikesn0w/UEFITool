@@ -3687,6 +3687,12 @@ USTATUS FfsParser::parseRawSectionBody(const UModelIndex & index)
         if (!result && !str.isEmpty())
             model->addInfo(index, UString("\nFile list:") + str);
         return result;
+    } 
+    else if (parentFileGuid == EFI_APPLE_ROM_INFO_FILE_GUID) { // Apple ROM Info file
+        // Rename parent file
+        model->setText(parentFile, UString("Apple ROM Info"));
+        USTATUS result = parseRawArea (index);
+        return result;
     }
     else if (parentFileGuid == NVRAM_NVAR_EXTERNAL_DEFAULTS_FILE_GUID) { // AMI NVRAM external defaults
         // Rename parent file
