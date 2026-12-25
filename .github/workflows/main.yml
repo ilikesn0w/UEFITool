@@ -42,7 +42,7 @@ jobs:
       - name: Create dist directory
         run: cmake -E make_directory ${{runner.workspace}}/UEFITool/dist
       - name: Signed archive everything
-        if: github.repository_owner == 'LongSoft'
+        if: github.repository_owner == 'LongSoft' && github.event_name != 'pull_request'
         working-directory: ${{runner.workspace}}/build
         env:
           MAC_CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
